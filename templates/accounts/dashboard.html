@@ -1,0 +1,22 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="dashboard-section">
+    <h1>خوش آمدید، {{ request.user.get_full_name|default:request.user.username }}</h1>
+
+    {% if request.user.role == 'student' %}
+        <h2>پنل دانش‌آموز</h2>
+        <p>به سامانه دانش‌آموزی مدرسه شهدای ادب خوش آمدید.</p>
+
+    {% elif request.user.role == 'teacher' %}
+        <h2>پنل دبیر</h2>
+        <p>به سامانه دبیران مدرسه شهدای ادب خوش آمدید.</p>
+    {% endif %}
+
+    <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit">خروج از حساب</button>
+    </form>
+</section>
+{% endblock %}
